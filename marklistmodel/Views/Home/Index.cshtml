@@ -1,0 +1,39 @@
+﻿@model IEnumerable<student>;
+@{
+    ViewData["Title"] = "Home Page";
+}
+<div>
+    <table class="table table-striped">
+        <tr>
+            <th>student id</th>
+            <th>name</th>
+            <th>marks</th>
+            <th>grade</th>
+        </tr>
+        @foreach (var stu in Model)
+        {
+            <tr>
+                <td>@stu.id</td>
+                <td>@stu.name</td>
+                <td>@stu.marks</td>
+                @if (stu.marks <= 80 )
+                {
+                    <td class="text-success">A</td>
+                }
+                else if( stu.marks <= 60 && stu.marks <=79)
+                {
+                    <td class="text-success">B</td>
+                }
+                else
+                {
+                    <td class="text-danger">C</td>
+                }
+
+            </tr>
+        }
+
+    </table>
+   
+</div>
+
+
